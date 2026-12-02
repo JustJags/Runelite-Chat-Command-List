@@ -3,6 +3,7 @@ package com.chatcommandlist;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Cursor;
+import java.awt.Font;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.EnumSet;
@@ -26,7 +27,10 @@ import net.runelite.client.ui.components.IconTextField;
 
 class ChatCommandListPanel extends PluginPanel
 {
-	private static final int TEXT_WIDTH = 145;
+	private static final int TEXT_WIDTH = 150;
+	private static final float FONT_SIZE = 18f;
+	private static final Font BOLD_FONT = FontManager.getRunescapeBoldFont().deriveFont(FONT_SIZE);
+	private static final Font SMALL_FONT = FontManager.getRunescapeSmallFont().deriveFont(FONT_SIZE);
 	private static final String DEFAULT_HINT = "Click a category to expand it.";
 	private static final Color ROW_COLOR = ColorScheme.DARKER_GRAY_COLOR;
 	private static final String ORANGE = toHex(ColorScheme.BRAND_ORANGE);
@@ -54,12 +58,12 @@ class ChatCommandListPanel extends PluginPanel
 		header.setOpaque(false);
 
 		JLabel title = new JLabel("Chat Commands");
-		title.setFont(FontManager.getRunescapeBoldFont());
+		title.setFont(BOLD_FONT);
 		title.setForeground(Color.WHITE);
 		title.setAlignmentX(LEFT_ALIGNMENT);
 		header.add(title);
 
-		hintLabel.setFont(FontManager.getRunescapeSmallFont());
+		hintLabel.setFont(SMALL_FONT);
 		hintLabel.setForeground(ColorScheme.LIGHT_GRAY_COLOR);
 		hintLabel.setAlignmentX(LEFT_ALIGNMENT);
 		header.add(hintLabel);
@@ -197,12 +201,12 @@ class ChatCommandListPanel extends PluginPanel
 		header.setAlignmentX(LEFT_ALIGNMENT);
 
 		JLabel name = new JLabel((open ? "\u25BE " : "\u25B8 ") + category.getDisplayName());
-		name.setFont(FontManager.getRunescapeBoldFont());
+		name.setFont(BOLD_FONT);
 		name.setForeground(Color.WHITE);
 		header.add(name, BorderLayout.WEST);
 
 		JLabel countLabel = new JLabel(String.valueOf(count));
-		countLabel.setFont(FontManager.getRunescapeSmallFont());
+		countLabel.setFont(SMALL_FONT);
 		countLabel.setForeground(ColorScheme.LIGHT_GRAY_COLOR);
 		header.add(countLabel, BorderLayout.EAST);
 
@@ -229,7 +233,7 @@ class ChatCommandListPanel extends PluginPanel
 	private JComponent buildNote(String note)
 	{
 		JLabel label = new JLabel(html("<span style='color:" + MUTED + "'>" + escape(note) + "</span>"));
-		label.setFont(FontManager.getRunescapeSmallFont());
+		label.setFont(SMALL_FONT);
 		label.setBorder(BorderFactory.createEmptyBorder(4, 4, 4, 4));
 		label.setAlignmentX(LEFT_ALIGNMENT);
 		return label;
@@ -252,7 +256,7 @@ class ChatCommandListPanel extends PluginPanel
 		}
 
 		JLabel label = new JLabel(html(text.toString()));
-		label.setFont(FontManager.getRunescapeSmallFont());
+		label.setFont(SMALL_FONT);
 		row.add(label, BorderLayout.CENTER);
 
 		return capHeight(row);
